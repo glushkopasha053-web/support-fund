@@ -1,0 +1,982 @@
+/* =========================================
+RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #111;
+    background: #fff;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* =========================================
+VARIABLES
+========================================= */
+
+:root {
+    --blue: #70d8f2;
+    --light-blue: #eefcff;
+    --cream: #ffffdf;
+    --container-width: 1230px;
+    --radius: 20px;
+}
+
+/* =========================================
+CONTAINER
+========================================= */
+
+.container {
+    width: min(
+        calc(100% - 80px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+/* =========================================
+BUTTON
+========================================= */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 35px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 16px;
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button--blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 262px;
+    height: 64px;
+
+    padding: 0 35px;
+
+    background: #7AE5FD;
+    color: #000;
+
+    border: none;
+    border-radius: 87px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.button--light {
+    background: #fff;
+}
+
+.button--header {
+    background: var(--blue);
+    min-height: 59px;
+    padding: 0 24px;
+    font-size: 16px;
+}
+
+/* =========================================
+HEADER
+========================================= */
+
+.header {
+    height: 144.19px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    width: 65px;
+    height: 64.19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* =========================================
+HERO
+========================================= */
+
+.hero {
+    position: relative;
+    height: 801px;
+    min-height: 801px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero__image {
+    position: absolute;
+    inset: 0;
+    background-image: url("../images/hero.svg");
+    background-size: cover;
+    background-position: center center;
+    z-index: 0;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            #91ddea 0%,
+            #91ddea 35%,
+            rgba(145, 221, 234, 0.9) 48%,
+            rgba(145, 221, 234, 0.25) 65%,
+            rgba(145, 221, 234, 0) 75%
+        );
+    z-index: 1;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    min-height: 430px;
+}
+
+.hero__text {
+    width: 686.31px;
+    margin-left: 35px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 63.07px;
+    line-height: 95%;
+    font-weight: 800;
+    letter-spacing: -2%;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+
+.hero p {
+    width: 484px;
+    max-width: 484px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 120%;
+    margin: 0 0 20px 0;
+}
+
+/* =========================================
+ABOUT
+========================================= */
+
+.about {
+    padding: 110px 0 70px;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 48px;
+    line-height: 1.05;
+    font-weight: 400;
+}
+
+.about__subtitle {
+    margin-top: 25px;
+    font-size: 23px;
+}
+
+.about__description {
+    margin-top: 12px;
+    color: #73b9ca;
+    font-size: 18px;
+}
+
+/* =========================================
+WORK
+========================================= */
+
+.work {
+    width: 100%;
+    padding: 40px 0 190px;
+}
+
+.work__list {
+    max-width: 1298px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.work-card {
+    width: 100%;
+    min-height: 504px;
+    background: #F1FDFF;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 40px 62px;
+    gap: 45px;
+}
+
+.work-card__content {
+    flex: 1;
+}
+
+.work-card__content h2 {
+    margin: 0 0 25px;
+
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 400;
+}
+
+.work-card__content p {
+    margin: 0;
+
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 400;
+}
+
+.work-card__image {
+    flex: 0 0 50%;
+    height: 424px;
+}
+
+.work-card__image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.work__button {
+    display: flex;
+    justify-content: center;
+    margin-top: 0;
+}
+
+/* =========================================
+MISSION
+========================================= */
+
+.mission {
+    padding: 90px 0;
+}
+
+.mission__inner {
+    position: relative;
+
+    width: 100%;
+    max-width: 1267px;
+    height: 312px;
+
+    margin: 0 auto;
+
+    background: #F1FDFF;
+
+    overflow: visible;
+}
+
+/* ТЕКСТ */
+.mission__text {
+    position: absolute;
+
+    left: 62px;
+    top: 90px;
+
+    width: 558px;
+    height: 132px;
+
+    padding: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 27.27px;
+    font-weight: 400;
+    line-height: 120%;
+    color: #000;
+
+    z-index: 3;
+}
+
+/* ДЕКОРАТИВНИЙ ФОН */
+.mission__background {
+    position: absolute;
+
+    right: -20px;
+    bottom: 0;
+
+    width: 715px;
+    height: 410px;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+.mission__background img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.mission__text p {
+    margin: 0;
+}
+
+/* КАРТИНКА */
+.mission__image {
+    position: absolute;
+
+    right: 50px;
+    bottom: 0;
+
+    width: 454px;
+    height: 567px;
+
+    z-index: 4;
+}
+
+.mission__image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: bottom center;
+}
+
+/* =========================================
+SUPPORT
+========================================= */
+
+.support {
+    width: 100%;
+    padding: 0 0 85px;
+    text-align: center;
+    background: #fff;
+}
+
+/* Заголовок */
+.support h2 {
+    margin: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 52px;
+    line-height: 1.05;
+    font-weight: 400;
+
+    color: #000;
+}
+
+/* Пояснення під заголовком */
+.support > .container > p {
+    margin: 15px 0 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 400;
+
+    color: #75b9ca;
+}
+
+/* Блок "Наша мета..." */
+.support__goal {
+    margin-top: 28px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 400;
+
+    color: #000;
+}
+
+/* Лічильник */
+.support__counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 439px;
+    height: 70px;
+
+    margin: 8px auto 28px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 400;
+
+    color: #000;
+}
+
+/* Окремі числа */
+.support__counter span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 45px;
+
+    padding: 0 12px;
+
+    border-right: 2px solid var(--blue);
+}
+
+/* Прибираємо лінію після останнього числа */
+.support__counter span:last-child {
+    border-right: none;
+}
+
+/* Кнопка */
+.support .button--blue {
+    width: 262px;
+    height: 64px;
+
+    margin: 0 auto;
+
+    padding: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #7AE5FD;
+    color: #000;
+
+    border-radius: 87px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.support .button--blue:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* =========================================
+CONTACTS
+========================================= */
+
+.contacts {
+    padding: 70px 0 100px;
+    background: var(--cream);
+}
+
+
+/* Верхня частина */
+
+.contacts__top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 80px;
+
+    margin-bottom: 60px;
+}
+
+
+/* Заголовок */
+
+.contacts__title {
+    display: flex;
+    align-items: flex-start;
+}
+
+.contacts h2 {
+    margin: 0;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 400;
+
+    color: #111;
+}
+
+
+/* Контактний блок */
+
+.contacts__info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    font-family: "Montserrat", sans-serif;
+}
+
+
+/* Окремий контакт */
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+/* Телефон */
+
+.contact-item--phone {
+    display: flex;
+    flex-direction: row;
+
+    align-items: flex-start;
+
+    gap: 0;
+}
+
+
+/* Іконка телефону */
+
+.contact-icon--phone {
+    width: 33px;
+    height: 32px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+    margin-right: 0;
+}
+
+
+/* Текст телефону */
+
+.contact-text {
+    margin-left: 0;
+}
+
+.contact-text p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.15;
+
+    color: #111;
+}
+
+.contact-text a {
+    display: block;
+
+    margin-top: 2px;
+}
+
+.contact-text strong {
+    font-size: 16px;
+    font-weight: 700;
+
+    color: #111;
+}
+
+
+/* =========================================
+MESSENGERS
+========================================= */
+
+.contact-item--messengers {
+    margin-top: 5px;
+}
+
+
+/* Іконки Telegram + WhatsApp */
+
+.messenger-icons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    height: 33px;
+
+    margin-bottom: 0;
+}
+
+
+.messenger-link {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 33px;
+    height: 33px;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.messenger-link:hover {
+    transform: translateY(-2px);
+    opacity: 0.75;
+}
+
+
+.messenger-link img {
+    width: 33px;
+    height: 33px;
+
+    object-fit: contain;
+}
+
+
+/* Текст під іконками */
+
+.contact-item--messengers p {
+    margin: -2px 0 0;
+
+    font-size: 16px;
+    line-height: 1.2;
+
+    color: #111;
+}
+
+
+/* =========================================
+NEWSLETTER
+========================================= */
+
+.newsletter {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    width: 100%;
+
+    min-height: 348px;
+
+    background: #fff;
+
+    border-radius: 8px;
+
+    padding: 35px 45px;
+}
+
+
+/* =========================================
+NEWSLETTER IMAGE
+========================================= */
+
+.newsletter__image {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 348px;
+}
+
+
+.newsletter__image img {
+    display: block;
+
+    width: 100%;
+    max-width: 542px;
+
+    height: 348px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+NEWSLETTER FORM
+========================================= */
+
+.newsletter__form {
+    width: 100%;
+
+    max-width: 430px;
+
+    justify-self: start;
+}
+
+
+.newsletter__form h3 {
+    margin: 0 0 28px;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 20px;
+    line-height: 1.2;
+
+    font-weight: 400;
+
+    color: #111;
+}
+
+
+.newsletter form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+
+/* Поля */
+
+.newsletter input {
+    width: 100%;
+
+    height: 36px;
+
+    padding: 0 25px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 999px;
+
+    background: var(--cream);
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 13px;
+
+    color: #111;
+}
+
+
+.newsletter input::placeholder {
+    color: #333;
+}
+
+
+/* Кнопка */
+
+.newsletter button {
+    width: 100%;
+
+    min-width: 0;
+
+    height: 36px;
+
+    min-height: 36px;
+
+    padding: 0 25px;
+
+    background: #7AE5FD;
+
+    color: #111;
+
+    border: none;
+
+    border-radius: 999px;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+
+.newsletter button:hover {
+    transform: translateY(-2px);
+
+    opacity: 0.85;
+}
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .navigation {
+        gap: 20px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .work-card,
+    .mission__inner,
+    .newsletter,
+    .contacts__top {
+        grid-template-columns: 1fr;
+    }
+
+    .newsletter {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: min(
+            calc(100% - 30px),
+            var(--container-width)
+        );
+    }
+
+    .header {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .header__inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navigation a:not(.button) {
+        display: none;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero__content {
+        min-height: 650px;
+    }
+
+    .hero__overlay {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(145, 221, 234, 0.9),
+                rgba(145, 221, 234, 0.35)
+            );
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .about h2,
+    .support h2 {
+        font-size: 36px;
+    }
+
+    .work-card {
+        padding: 20px;
+    }
+
+    .work-card h2 {
+        font-size: 30px;
+    }
+
+    .support__counter {
+        font-size: 40px;
+    }
+
+    .contacts h2 {
+        font-size: 42px;
+    }
+
+    .newsletter {
+        padding: 25px;
+    }
+}
